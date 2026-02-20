@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>YET Alumni Report – February 2026</title>
+<style>
+:root{
+  --n:#0D1E35;--n2:#162840;--n3:#1E3554;
+  --r:#A03434;--b:#3E7FA0;--g:#3A7A52;--gold:#C8880A;--gr:#64748B;
+  --bl:#5CA0C4;--gl:#94A3B8;--bg:#F4F7FA;--bd:#E0E8F0;
+  --f:'Segoe UI','Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:var(--f)}
+body{background:var(--n);display:flex;flex-direction:column}
+
+/* TOP BAR */
+#topbar{background:#080F1C;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--n3);flex-shrink:0;gap:12px}
+#topbar .brand{display:flex;align-items:center;gap:10px}
+.logo{background:linear-gradient(135deg,var(--b),var(--r));border-radius:5px;padding:3px 10px;color:#fff;font-weight:800;font-size:11px}
+.brand-txt{color:var(--gl);font-size:11px;white-space:nowrap}
+#dl-all-btn{background:linear-gradient(135deg,var(--b),var(--g));border:none;border-radius:7px;padding:7px 14px;color:#fff;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+
+/* LAYOUT */
+#layout{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+#sidebar{width:185px;background:#080F1C;border-right:1px solid var(--n3);overflow-y:auto;padding:10px 8px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.sld-btn{background:transparent;border:1px solid transparent;border-radius:7px;padding:8px 10px;cursor:pointer;text-align:left;width:100%;transition:all .15s;font-family:var(--f)}
+.sld-btn:hover{background:rgba(255,255,255,.05)}
+.sld-btn.active{border-color:var(--ac,var(--b)) !important;background:color-mix(in srgb,var(--ac,var(--b)) 18%,transparent)}
+.sld-num{font-size:8.5px;font-weight:400;margin-bottom:2px;transition:color .15s}
+.sld-title{font-size:9.5px;font-weight:400;line-height:1.3;transition:color .15s}
+.sld-btn.active .sld-num{color:var(--ac,var(--b));font-weight:700}
+.sld-btn.active .sld-title{color:#fff;font-weight:600}
+.sld-btn:not(.active) .sld-num{color:var(--gl)}
+.sld-btn:not(.active) .sld-title{color:var(--gr)}
+
+/* MAIN */
+#main{flex:1;display:flex;flex-direction:column;padding:14px 18px 10px;gap:10px;overflow:hidden;min-width:0}
+
+/* SLIDE VIEWPORT */
+#viewport{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+.slide-wrap{width:100%;max-width:980px}
+
+/* SLIDE CARD */
+.slide{width:100%;aspect-ratio:16/9;background:#fff;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.22)}
+.sl-hdr{background:var(--n);padding:9px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.sl-hdr-l{display:flex;align-items:center;gap:8px}
+.sl-logo{background:linear-gradient(135deg,var(--b),var(--r));border-radius:4px;padding:2px 8px;color:#fff;font-weight:800;font-size:9.5px}
+.sl-meta{color:var(--gl);font-size:8.5px}
+.sl-num{color:var(--gl);font-size:8.5px}
+.sl-body{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.sl-ftr{background:#F8FAFC;border-top:1px solid var(--bd);padding:5px 24px;display:flex;justify-content:space-between;flex-shrink:0}
+.sl-ftr span{color:var(--gl);font-size:7.5px}
+
+/* BOTTOM NAV */
+#botnav{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:4px 0}
+.nav-btn{background:var(--n2);border:1px solid var(--n3);border-radius:7px;padding:7px 14px;cursor:pointer;color:var(--gl);font-family:var(--f);font-size:11px;transition:all .15s}
+.nav-btn:hover:not(:disabled){background:var(--n3);color:#fff}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed}
+#dots{display:flex;gap:4px;align-items:center}
+.dot{width:7px;height:7px;border-radius:4px;background:var(--n3);border:none;cursor:pointer;padding:0;transition:all .2s}
+.dot.active{width:20px;background:var(--ac,var(--b))}
+#center-nav{display:flex;align-items:center;gap:12px}
+#slide-counter{color:var(--gr);font-size:11px}
+#dl-slide-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:7px;padding:7px 14px;cursor:pointer;color:var(--gl);font-family:var(--f);font-weight:700;font-size:11px;transition:all .15s}
+#dl-slide-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* SLIDE INFO STRIP */
+#info-strip{background:#080F1C;border-radius:7px;padding:7px 14px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center}
+#info-strip .dot-acc{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:8px;vertical-align:middle}
+#info-strip .sl-name{color:#fff;font-weight:700;font-size:11px}
+#info-strip .tip{color:var(--gr);font-size:9.5px}
+
+/* ── INSIDE SLIDE STYLES ── */
+.p{padding:11px 22px 8px;flex:1;display:flex;flex-direction:column;overflow:hidden}
+.sec-hdr{border-left:3px solid var(--ac,var(--r));padding-left:10px;margin-bottom:9px;flex-shrink:0}
+.sec-hdr h2{font-size:13.5px;font-weight:800;color:#0D1E35;line-height:1.2;margin-bottom:2px}
+.sec-hdr p{color:var(--gr);font-size:8px}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+
+/* CARDS */
+.card{background:#F8FAFC;border:1px solid var(--bd);border-radius:8px;padding:12px}
+.card h4{font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--gr);font-weight:600;margin-bottom:8px}
+
+/* STAT */
+.stat{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px;text-align:center}
+.stat .sv{font-weight:900;line-height:1;margin-bottom:3px}
+.stat .sl{color:var(--gr);font-size:7.5px;text-transform:uppercase;letter-spacing:.08em;line-height:1.3}
+
+/* HBAR */
+.hbr{display:flex;justify-content:space-between;font-size:7.5px;margin-bottom:2px}
+.hbar{background:#E5EAF0;border-radius:99px;height:6px;overflow:hidden}
+.hbar-f{height:100%;border-radius:99px}
+
+/* SCORE RING CARD */
+.sc{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:9px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.sc .scat{font-weight:700;font-size:8px;color:#0D1E35;line-height:1.3}
+.sc .sresp{color:var(--gr);font-size:7px}
+
+/* THEME CARD */
+.th{border:1px solid rgba(0,0,0,.07);border-left:3px solid var(--tc);border-radius:7px;padding:8px 10px;margin-bottom:7px;background:#fff;flex-shrink:0}
+.th-hdr{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.th-icon{font-size:11px}
+.th-title{font-weight:700;font-size:8.5px;color:#0D1E35;flex:1;line-height:1.3}
+.badge{display:inline-block;font-size:7px;font-weight:700;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.th-sum{color:var(--gr);font-size:7.5px;line-height:1.6;margin-bottom:4px}
+.th-q{background:#F8FAFC;border:1px solid rgba(0,0,0,.06);border-left:2px solid var(--tc);border-radius:0 4px 4px 0;padding:4px 7px;font-style:italic;font-size:7px;color:#0D1E35;line-height:1.55;margin-bottom:4px}
+.th-imp{border-radius:4px;padding:4px 7px;display:flex;gap:5px;align-items:flex-start;font-size:7px;line-height:1.55;font-weight:600}
+
+/* CALLOUT DARK */
+.callout{background:var(--n);border-radius:8px;padding:11px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.callout h3{color:#fff;font-size:10.5px;font-weight:800;margin-bottom:2px}
+.callout p{color:var(--gl);font-size:8px;line-height:1.65}
+
+/* EXEC BULLETS */
+.ex-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;overflow:hidden}
+.ex-i{border-left:3px solid var(--ec);border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.7)}
+.ex-i .et{display:flex;align-items:center;gap:5px;font-weight:700;font-size:8.5px;margin-bottom:3px}
+.ex-i p{color:var(--gr);font-size:7.5px;line-height:1.6}
+
+/* RECS TABLE */
+.recs-t{width:100%;border-collapse:collapse;font-size:7.5px}
+.recs-t th{background:var(--n);color:var(--gl);padding:6px 8px;text-align:left;font-size:7px;font-weight:600;white-space:nowrap}
+.recs-t td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.recs-t tr:nth-child(even) td{background:#F8FAFC}
+.pn{font-weight:900;font-size:13px;line-height:1}
+
+/* COVER */
+.cover-bg{flex:1;background:linear-gradient(135deg,var(--n) 0%,var(--n2) 55%,var(--n3) 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px 32px;position:relative;overflow:hidden}
+.cover-bg::before{content:"YET";position:absolute;right:-10px;bottom:-20px;font-size:100px;font-weight:900;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;letter-spacing:-4px}
+.cbadge{display:inline-block;background:linear-gradient(135deg,var(--b),var(--r));border-radius:8px;padding:3px 14px;margin-bottom:10px;color:#fff;font-weight:800;font-size:9.5px;letter-spacing:.1em}
+.cover-bg h1{color:#fff;font-size:22px;font-weight:900;margin-bottom:5px;line-height:1.15}
+.cover-bg h2{color:var(--bl);font-size:13px;font-weight:500;margin-bottom:5px}
+.cover-bg .sub{color:var(--gl);font-size:9px;margin-bottom:3px}
+.kpis{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:7px 12px;text-align:center;min-width:72px}
+.kpi .kv{font-size:17px;font-weight:900;line-height:1}
+.kpi .kl{color:var(--gl);font-size:7.5px;margin-top:2px;line-height:1.3}
+
+/* CLOSING BG */
+.close-bg{flex:1;background:linear-gradient(135deg,var(--n),var(--n2));display:flex;flex-direction:column;justify-content:center;padding:14px 28px;overflow:hidden}
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.step{display:flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:7px 9px;margin-bottom:6px}
+.step-n{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#fff;flex-shrink:0}
+.step p{color:#fff;font-size:8px;line-height:1.5}
+
+/* SIDEBAR SCROLLBAR */
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--n3);border-radius:99px}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="brand">
+    <div class="logo">YET</div>
+    <span class="brand-txt">Youth Engagement Training · Alumni Feedback Report · February 2026 · 48 Respondents</span>
+  </div>
+  <button id="dl-all-btn" onclick="dlAll()">⬇ Download Full Report</button>
+</div>
+
+<!-- LAYOUT -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" role="navigation"></div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div id="viewport"><div class="slide-wrap"><div id="slide-display"></div></div></div>
+
+    <!-- NAV -->
+    <div id="botnav">
+      <button class="nav-btn" id="prev-btn" onclick="go(-1)">← Previous</button>
+      <div id="center-nav">
+        <div id="dots"></div>
+        <span id="slide-counter"></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="dl-slide-btn" onclick="dlCurrent()">⬇ Download This Slide</button>
+        <button class="nav-btn" id="next-btn" onclick="go(1)">Next →</button>
+      </div>
+    </div>
+
+    <!-- INFO STRIP -->
+    <div id="info-strip">
+      <div><span class="dot-acc" id="strip-dot"></span><span class="sl-name" id="strip-name"></span></div>
+      <span class="tip">💡 Tip: Download → Open in Chrome → Print → Save as PDF (A4 Landscape)</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── DATA ─────────────────────────────────────────────────────────────── */
+const P={r:"#A03434",b:"#3E7FA0",g:"#3A7A52",gold:"#C8880A",gr:"#64748B",n:"#0D1E35",gl:"#94A3B8",bd:"#E0E8F0",bg:"#F8FAFC"};
+const SCORES=[
+  {cat:"Recruitment\nClarity",top:"Very Clear",tP:73,tN:35,bot:"Somewhat Clear",bP:27,col:P.g},
+  {cat:"Interview\nExperience",top:"Very Good",tP:65,tN:31,bot:"Good",bP:35,col:P.b},
+  {cat:"Post-Interview\nComm.",top:"Very Satisfied",tP:56,tN:27,bot:"Satisfied",bP:38,col:P.gold},
+  {cat:"Training\nRelevance",top:"Very Relevant",tP:83,tN:40,bot:"Relevant",bP:17,col:P.r},
+  {cat:"Overall\nExperience",top:"Excellent",tP:75,tN:36,bot:"Good",bP:25,col:P.b},
+];
+const COHORTS=[{yr:"2019",n:2},{yr:"2022",n:1},{yr:"2023",n:5},{yr:"2024",n:21},{yr:"2025",n:19}];
+const HEARD=[{ch:"Newspaper",n:1},{ch:"Radio",n:1},{ch:"University",n:1},{ch:"Friend",n:5},{ch:"Social Media",n:15},{ch:"YET Alumni",n:25}];
+const CCOL={"2019":P.gr,"2022":P.gr,"2023":P.b,"2024":P.gold,"2025":P.r};
+const HCOL=(i,n)=>i===n-1?P.r:i===n-2?P.gold:i>=n-4?P.b:P.gr;
+
+const QUAL={
+ recruitment:{label:"Recruitment & Info Clarity",rating:{top:"Very Clear",tP:73,tN:35,bot:"Somewhat Clear",bP:27,col:P.g},themes:[
+  {i:"❓",c:P.r,n:18,t:"Retention & Employment Ambiguity",s:"Many alumni entered YET unaware that retention at Educate! is merit-based and not guaranteed — creating anxiety and post-programme frustration when expectations went unmet.",q:"Making it clear that the job doesn't come automatically — it takes time and is on merit.",imp:"Standardise a pre-training information pack explicitly addressing retention criteria, proportions retained per cohort, decision timelines, and assessable success indicators."},
+  {i:"🗺️",c:P.gold,n:12,t:"Post-YET Pathways Insufficiently Articulated",s:"Alumni wanted clearer articulation of career pathways, certifications, and transferable skills — especially how YET connects to future employment, study, or entrepreneurship.",q:"The program emphasizes mindset over immediate startup tools, which felt mismatched during recruitment.",imp:"Create a YET Graduate Value Proposition one-pager: skills earned, facilitation certification, and career options available after programme completion."},
+  {i:"📋",c:P.b,n:9,t:"Logistical Details Not Communicated in Advance",s:"Accommodation, venue location, programme intensity, transport requirements, and the non-residential nature of training were surprises that affected planning and performance.",q:"Accommodation preparations for proper planning — we needed to know earlier.",imp:"Issue a detailed Logistics Brief ≥3 weeks before training: venue, schedule, financial contributions, accommodation options, and Test of Fire preparation requirements."},
+ ]},
+ interview:{label:"Interview Experience",rating:{top:"Very Good",tP:65,tN:31,bot:"Good",bP:35,col:P.b},themes:[
+  {i:"⭐",c:P.g,n:28,t:"Practical & Interactive Format: Highly Valued",s:"Alumni praised the hands-on, conversational interview process. Mock selling exercises, idea pitching, and one-on-one formats made the experience human, relevant, and energising.",q:"I just loved how interactive the whole session was — so relieving.",imp:"Formally document and protect the experiential interview format as a YET SOP to prevent drift toward conventional approaches across cohorts and locations."},
+  {i:"📍",c:P.r,n:14,t:"Venue Accessibility Creates Participation Barriers",s:"Venues were too far from many candidates, requiring costly multi-hour travel — creating a socioeconomic barrier potentially excluding peri-urban and rural applicants.",q:"Interview venues should be in areas central to most people.",imp:"(1) Pilot hybrid virtual interviews for candidates >40km away. (2) Prioritise centrally accessible physical venues. (3) Review documentation requirements for accessibility."},
+  {i:"⏱️",c:P.gold,n:10,t:"Interview-to-Training Timeline Too Compressed",s:"The window between selection and training start was often just one week — leaving insufficient time to arrange finances, inform employers or families, and prepare logistically.",q:"Timelines were too fixed. We had interviews this week and next week were required to relocate.",imp:"Mandate a minimum 14-day gap between interview decision notification and training commencement as a non-negotiable operational standard."},
+ ]},
+ postInterview:{label:"Post-Interview Communication",rating:{top:"Very Satisfied",tP:56,tN:27,bot:"Satisfied",bP:38,col:P.gold},themes:[
+  {i:"✅",c:P.g,n:25,t:"Multi-Channel Communication: A Proven Strength",s:"Alumni widely praised the combination of email confirmations, direct Programme Officer phone calls, and WhatsApp group onboarding — reducing anxiety and building excitement.",q:"I received feedback in time — they used both emails and calling, plus follow-ups.",imp:"Formally document the communication sequence as an SOP: email → phone call within 48hrs → WhatsApp group onboarding. Standardise a 24-hour query response commitment."},
+  {i:"🤝",c:P.gold,n:5,t:"Unsuccessful Candidates Deserve Greater Dignity",s:"Candidates not selected reported insufficient feedback, unclear timelines, and in some cases no formal communication — a reputational risk for YET and Educate!",q:"To those that weren't considered, better can be done to align expectations.",imp:"Develop a compassionate, standardised rejection template with constructive feedback and a commitment to notify all unsuccessful candidates within 5 business days."},
+ ]},
+ training:{label:"Training Content & Delivery",rating:{top:"Very Relevant",tP:83,tN:40,bot:"Relevant",bP:17,col:P.r},themes:[
+  {i:"🔥",c:P.r,n:29,t:"Test of Fire: The Signature Capstone Experience",s:"The Test of Fire was simultaneously the most celebrated and most logistically challenged element — transformational in impact but under-resourced in preparation time and logistical support.",q:"Test of Fire gave me confidence to design and facilitate to real participants. Irreplaceable.",imp:"Retain Test of Fire as YET's non-negotiable capstone. Increase preparation time by ≥2 days. Introduce transport reimbursement for participant mobilisation. Add a second practical session earlier in the programme."},
+  {i:"🎓",c:P.b,n:38,t:"Facilitation & Knowledge Shares: Universally Valued",s:"Knowledge shares, mock facilitations, and the structured facilitation rubric were the most consistently valued elements across all cohorts — credited with transforming professional communication and confidence.",q:"The art of facilitation has built me professionally. I am more confident now than ever.",imp:"Protect knowledge shares and mocks as non-negotiable curriculum elements. Formally publish the facilitation rubric as a YET Graduate Tool alumni can use in subsequent work."},
+  {i:"🛡️",c:P.gold,n:8,t:"Safeguarding: Critical Content, Insufficient Time",s:"Safeguarding and child protection content was recognised as essential but delivered under time pressure — reducing comprehension of the programme's most legally and ethically critical component.",q:"The safeguarding part was unclear — content was okay but we were a bit rushed.",imp:"Dedicate a protected, non-compressible extended session (minimum half-day) for safeguarding. Introduce pre-reading materials and a post-training assessment before alumni work with young people."},
+  {i:"🏠",c:P.g,n:22,t:"Non-Residential Format: The Biggest Structural Gap",s:"Daily commuting created a two-tier training experience — financially and physically draining those travelling long distances, reducing preparation quality, peer bonding, and trainer access.",q:"Commuting from Iganga to Jinja meant I'd arrive home too late to call trainers for support.",imp:"Commission a feasibility study for a residential or hybrid-residential model. As interim measure, introduce a daily transport stipend for participants travelling more than 30km."},
+  {i:"🔁",c:P.gr,n:8,t:"Content Repetition & Unclear Activity Design",s:"A vocal minority cited repetitive knowledge share topics and poorly explained game-based activities as weaknesses reducing engagement and time efficiency during an already intensive period.",q:"The goal setting Bingo game — instructions were not clear and it confused me.",imp:"Conduct a curriculum audit to identify redundant knowledge share topics. Pilot-test all game-based activities with a small group before full cohort delivery."},
+ ]},
+ overall:{label:"Overall Experience & Outcomes",rating:{top:"Excellent",tP:75,tN:36,bot:"Good",bP:25,col:P.b},themes:[
+  {i:"🚀",c:P.b,n:38,t:"Facilitation Mastery: YET's Defining Transformative Outcome",s:"Across all cohorts and backgrounds, facilitation skills and public speaking confidence were identified as the single most life-changing outcome of YET — measurably and durably impacting careers.",q:"The facilitation skill I got from YET is second to none — I use it in every professional context.",imp:"Formally position facilitation mastery and public speaking confidence as YET's primary advertised outcomes across all recruitment, stakeholder reporting, and external communications."},
+  {i:"🚌",c:P.r,n:26,t:"Transport & Financial Burden: A Persistent Equity Barrier",s:"Daily transport cost was the most consistently cited personal hardship across all cohorts — not an inconvenience but a fundamental equity barrier shaping full participation.",q:"Some days I would wake up not knowing where I'd find transport money.",imp:"Introduce a tiered daily transport allowance (full for >50km, partial for 30–50km). Explore bulk transport partnerships. Build transport support as a budget line item."},
+  {i:"🏡",c:P.g,n:19,t:"Residential Training: The Single Most Requested Change",s:"Transitioning to a residential or hybrid-residential model was the most frequently and passionately requested structural improvement — seen as a prerequisite for equitable access.",q:"If YET were residential, participants would have ample time to prepare and get late-night support from trainers.",imp:"Commission a detailed feasibility study and cost-benefit analysis for a residential model for at least one cohort per year. Identify accommodation partnerships near training venues."},
+  {i:"🌐",c:P.gold,n:14,t:"Professional Networks: A Durable, Underrated Outcome",s:"Networks formed through YET were described as enduring and career-enhancing — yet formed entirely organically without institutional support, structure, or alumni engagement infrastructure.",q:"The network I built — I carry it with me everywhere. I still work with people I met in YET.",imp:"Create a structured YET Alumni Engagement Platform with regular touchpoints, mentorship matching, opportunity sharing, and an annual alumni convening."},
+  {i:"💬",c:P.n,n:30,t:"What Alumni Want Next: Three Priority Additions",s:"Top requests: more practical facilitation sessions, post-training mentorship, introductory financial literacy, and online/modular delivery options for those who cannot attend in person.",q:"Participants need at least 2 practicals — not just one test of fire — to build real confidence.",imp:"Three immediate additions: (1) post-training peer mentorship (3–6 months), (2) a second practical facilitation session mid-programme, (3) a 3-hour introductory financial literacy module."},
+ ]},
+};
+const RECS=[
+ {p:1,area:"Transport & Residential",action:"Daily transport stipend (>30km); residential pilot feasibility study for ≥1 cohort/year",impact:"High",effort:"High",owner:"Operations",timeline:"6–12 mo",col:P.r},
+ {p:2,area:"Recruitment Comms",action:"Standardise pre-training info pack: retention criteria, pathways, logistics, financial requirements",impact:"High",effort:"Low",owner:"Recruitment",timeline:"Immediate",col:P.g},
+ {p:3,area:"Safeguarding",action:"Protected extended session (min half-day) — non-compressible; add pre-reading and post-assessment",impact:"High",effort:"Low",owner:"Training Design",timeline:"Next cohort",col:P.r},
+ {p:4,area:"Post-Training Support",action:"Structured alumni mentorship programme; YET Alumni Engagement Platform",impact:"High",effort:"Medium",owner:"Alumni Relations",timeline:"3–6 mo",col:P.g},
+ {p:5,area:"Interview Process",action:"Minimum 14-day selection-to-training gap; hybrid virtual interview pilot for candidates >40km",impact:"Medium",effort:"Medium",owner:"HR / Programs",timeline:"Next cohort",col:P.b},
+ {p:6,area:"Curriculum Quality",action:"Audit knowledge shares; add 2nd practical session; introduce 3-hr financial literacy module",impact:"Medium",effort:"Medium",owner:"Curriculum",timeline:"3–6 mo",col:P.b},
+ {p:7,area:"Candidate Dignity",action:"Compassionate rejection template; 5-day notification commitment for all unsuccessful applicants",impact:"Medium",effort:"Low",owner:"Recruitment",timeline:"Immediate",col:P.gold},
+];
+
+/* ── SVG HELPERS ──────────────────────────────────────────────────────── */
+const ring=(pct,col,sz=64)=>{const r=sz*.32,cx=sz/2,cy=sz/2,c=2*Math.PI*r,d=(pct/100)*c;return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}25" stroke-width="${sz*.13}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${sz*.13}" stroke-dasharray="${d} ${c}" stroke-dashoffset="${c*.25}" stroke-linecap="round"/><text x="${cx}" y="${cy+sz*.075}" text-anchor="middle" fill="${col}" font-size="${sz*.20}" font-weight="900" font-family="Segoe UI,Arial">${pct}%</text></svg>`;};
+const hb=(pct,col,h=6)=>`<div class="hbar"><div class="hbar-f" style="width:${pct}%;background:${col};height:${h}px"></div></div>`;
+const vbars=(data,W=340,H=150)=>{
+ const max=Math.max(...data.map(d=>d.n)),n=data.length,pad=22,top=20,bw=Math.floor((W-pad*2)/n)-8,ch=H-top-18;
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" style="overflow:visible">`+
+  data.map((d,i)=>{const bh=Math.round((d.n/max)*ch),x=pad+i*((W-pad*2)/n)+4,y=top+ch-bh;return`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${CCOL[d.yr]||P.gr}" rx="3"/><text x="${x+bw/2}" y="${y-4}" text-anchor="middle" fill="#0D1E35" font-size="11" font-weight="800" font-family="Segoe UI">${d.n}</text><text x="${x+bw/2}" y="${H-2}" text-anchor="middle" fill="#64748B" font-size="10" font-family="Segoe UI">${d.yr}</text>`;}).join('')+'</svg>';};
+const hbars=(data,W=300,H=155)=>{
+ const max=Math.max(...data.map(d=>d.n)),n=data.length,lw=82,rv=24,cw=W-lw-rv,bh=Math.floor((H-6)/n)-4;
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" style="overflow:visible">`+
+  data.map((d,i)=>{const bw=Math.round((d.n/max)*cw),y=3+i*(bh+4),fill=HCOL(i,n);return`<text x="${lw-4}" y="${y+bh/2+4}" text-anchor="end" fill="#0D1E35" font-size="10" font-family="Segoe UI">${d.ch}</text><rect x="${lw}" y="${y}" width="${bw}" height="${bh}" fill="${fill}" rx="2"/><text x="${lw+bw+4}" y="${y+bh/2+4}" fill="#0D1E35" font-size="10" font-weight="700" font-family="Segoe UI">${d.n}</text>`;}).join('')+'</svg>';};
+
+/* ── SLIDE HTML BUILDERS ──────────────────────────────────────────────── */
+function chrome(num,title,body){
+ return`<div class="slide"><div class="sl-hdr"><div class="sl-hdr-l"><div class="sl-logo">YET</div><span class="sl-meta">Youth Engagement Training · Alumni Feedback Report · February 2026</span></div><span class="sl-num">Slide ${num} of 11</span></div><div class="sl-body">${body}</div><div class="sl-ftr"><span>Educate! · YET Alumni Survey · n=48 · Confidential & For Internal Use</span><span>${title}</span></div></div>`;
+}
+function ratingBox(r){return`<div class="card" style="margin-bottom:8px"><h4>${r.label||'Rating'}</h4><div style="text-align:center;margin-bottom:8px">${ring(r.tP,r.col,56)}</div><div class="hbr"><span style="font-size:7px">${r.top}</span><span style="color:${r.col};font-weight:700;font-size:7.5px">${r.tP}%</span></div>${hb(r.tP,r.col,6)}<div class="hbr" style="margin-top:5px"><span style="color:${P.gl};font-size:7px">${r.bot}</span><span style="color:${P.gl};font-weight:700;font-size:7.5px">${r.bP}%</span></div>${hb(r.bP,P.gl,5)}</div>`;}
+function themeIndex(themes){return`<div class="card"><h4>Theme Index</h4>${themes.map(t=>`<div style="display:flex;align-items:flex-start;gap:6px;margin-bottom:6px"><div style="width:7px;height:7px;border-radius:2px;background:${t.c};flex-shrink:0;margin-top:3px"></div><div style="flex:1;font-size:7.5px;line-height:1.35;color:#0D1E35">${t.t}</div><div style="color:${t.c};font-weight:700;font-size:8px;flex-shrink:0">${t.n}</div></div>`).join('')}</div>`;}
+function themeCard(t){return`<div class="th" style="--tc:${t.c}"><div class="th-hdr"><span class="th-icon">${t.i}</span><span class="th-title">${t.t}</span><span class="badge" style="background:${t.c}18;color:${t.c}">${t.n} mentions</span></div><p class="th-sum">${t.s}</p><div class="th-q">"${t.q}"</div><div class="th-imp" style="background:${t.c}10;color:${t.c}"><span>💡</span><span><strong>Implication: </strong>${t.imp}</span></div></div>`;}
+function themeSlideFull(sec,num){
+ const s=QUAL[sec],r=s.rating;
+ return chrome(num,s.label,`<div class="p" style="--ac:${r.col}"><div class="sec-hdr"><h2>${s.label}</h2><p>${s.themes.length} insight themes · Synthesised from open-text responses · All quotes anonymised</p></div><div class="g2" style="flex:1;overflow:hidden;gap:10px"><div style="overflow-y:auto;display:flex;flex-direction:column;padding-right:2px">${s.themes.map(t=>themeCard(t)).join('')}</div><div style="display:flex;flex-direction:column;gap:8px">${ratingBox(r)}${themeIndex(s.themes)}</div></div></div>`);
+}
+
+/* SLIDE 1 – COVER */
+function s1(){return chrome(1,"Cover",`<div class="cover-bg"><div class="cbadge">EDUCATE! · YOUTH ENGAGEMENT TRAINING</div><h1>Alumni Experience Analysis</h1><h2>A Comprehensive Stakeholder Report</h2><p class="sub">Recruitment · Interview · Post-Interview · Training · Overall Outcomes</p><p class="sub" style="font-size:8px">February 2026 · 48 YET Alumni · Cohorts 2019–2025 · All Quotes Anonymised</p><div class="kpis"><div class="kpi"><div class="kv" style="color:#5CA0C4">48</div><div class="kl">Alumni Surveyed</div></div><div class="kpi"><div class="kv" style="color:#E0A020">75%</div><div class="kl">Rated Excellent</div></div><div class="kpi"><div class="kv" style="color:#4E9E6A">100%</div><div class="kl">Fully Prepared</div></div><div class="kpi"><div class="kv" style="color:#C04444">83%</div><div class="kl">Training Relevant</div></div><div class="kpi"><div class="kv" style="color:#5CA0C4">52%</div><div class="kl">Via Alumni Referral</div></div><div class="kpi"><div class="kv" style="color:#4E9E6A">5</div><div class="kl">Cohorts Represented</div></div></div></div>`);}
+
+/* SLIDE 2 – EXEC SUMMARY */
+function s2(){
+ const pts=[
+  [P.g,"✅","100% Confirmed Adequately Prepared","All 48 respondents — every cohort, every location — confirmed YET prepared them for subsequent work. A near-unprecedented outcome deserving prominent placement in donor communications."],
+  [P.b,"📡","YET Alumni = #1 Recruitment Channel","52% first heard about YET through existing alumni. This organic peer advocacy is YET's most powerful, cost-effective recruitment engine — and currently entirely unstructured."],
+  [P.r,"🔥","Test of Fire: The Defining Moment","Across all 5 cohorts, live facilitation to real youth audiences was cited as the single most transformational experience. Its impact is undisputed; logistical support needs improvement."],
+  [P.gold,"🚌","Transport: Primary Equity Barrier","26 of 48 cited daily commuting costs as their biggest challenge. The non-residential format creates a structural barrier disproportionately affecting alumni from peri-urban and rural areas."],
+  [P.gr,"📋","Information Gaps Create Anxiety","73% found recruitment info very clear, but critical gaps remain around retention criteria, post-YET pathways, and logistics — generating misaligned expectations before training even begins."],
+  [P.b,"🏡","Residential Format: #1 Structural Request","Transitioning to residential or hybrid was the most requested structural change across all cohorts — seen not as a luxury but as a prerequisite for equitable access to YET."],
+ ];
+ return chrome(2,"Executive Summary",`<div class="p" style="--ac:${P.r}"><div class="sec-hdr"><h2>Executive Summary</h2><p>Six headline findings · 48 YET alumni · February 2026 · For stakeholder consideration</p></div><div class="ex-g">${pts.map(([c,ic,t,b])=>`<div class="ex-i" style="--ec:${c};background:${c}08;border-color:${c}22"><div class="et"><span style="font-size:11px">${ic}</span><span style="color:#0D1E35">${t}</span></div><p>${b}</p></div>`).join('')}</div><div class="callout" style="margin-top:8px"><span style="font-size:18px;flex-shrink:0">💡</span><div><h3>Stakeholder Bottom Line</h3><p>YET is delivering measurable, transformational outcomes — particularly in facilitation confidence and professional network-building. Strategic priority for the next iteration: address structural barriers — transport costs, residential access, and pre-training information quality. These are solvable problems with significant return on investment.</p></div></div></div>`);
+}
+
+/* SLIDE 3 – RESPONDENT PROFILE */
+function s3(){return chrome(3,"Respondent Profile",`<div class="p" style="--ac:${P.b}"><div class="sec-hdr"><h2>Who Responded: Alumni Profile & Context</h2><p>48 YET alumni across 5 cohorts spanning 2019–2025 · Survey conducted February 2026</p></div><div class="g2" style="flex:1;overflow:hidden"><div style="display:flex;flex-direction:column;gap:6px"><div style="color:${P.gr};font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:4px">Respondents by Cohort Year</div>${vbars(COHORTS,320,120)}<div class="g3" style="gap:6px;margin-top:6px"><div class="stat"><div class="sv" style="font-size:14px;color:${P.gold}">2024+2025</div><div class="sl">Largest Cohorts</div></div><div class="stat"><div class="sv" style="font-size:14px;color:${P.b}">5</div><div class="sl">Total Cohorts</div></div><div class="stat"><div class="sv" style="font-size:14px;color:${P.g}">6 yrs</div><div class="sl">Span Represented</div></div></div></div><div style="display:flex;flex-direction:column;gap:6px"><div style="color:${P.gr};font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:4px">How Alumni First Heard About YET</div>${hbars(HEARD,300,145)}<div style="background:${P.r}10;border:1px solid ${P.r}25;border-radius:7px;padding:8px 10px;margin-top:4px"><p style="color:${P.r};font-size:8px;font-weight:700;margin-bottom:2px">🌟 YET Alumni = #1 Referral Channel — 52% of all respondents</p><p style="color:${P.gr};font-size:7.5px;line-height:1.6">Peer advocacy is YET's most powerful and cost-effective recruitment asset. A structured alumni referral programme could systematically amplify this with minimal investment.</p></div></div></div></div>`);}
+
+/* SLIDE 4 – SCORECARD */
+function s4(){
+ return chrome(4,"Quantitative Scorecard",`<div class="p" style="--ac:${P.gold}"><div class="sec-hdr"><h2>Quantitative Scorecard: Ratings Across 5 Key Dimensions</h2><p>All 48 respondents rated each dimension · Scores represent % selecting the top response category</p></div><div class="g5" style="margin-bottom:9px">${SCORES.map(s=>`<div class="sc" style="border:1px solid ${s.col}22;background:${s.col}06">${ring(s.tP,s.col,58)}<div class="scat" style="white-space:pre-line">${s.cat}</div><div style="width:100%"><div class="hbr"><span style="font-size:7px">${s.top}</span><span style="color:${s.col};font-weight:700;font-size:7.5px">${s.tP}%</span></div>${hb(s.tP,s.col,5)}<div class="hbr" style="margin-top:3px"><span style="color:${P.gl};font-size:7px">${s.bot}</span><span style="color:${P.gl};font-weight:700;font-size:7.5px">${s.bP}%</span></div>${hb(s.bP,P.gl,4)}</div><div class="sresp">${s.tN} of 48 selected "${s.top}"</div></div>`).join('')}</div><div class="callout"><div style="background:${P.g}22;border:2px solid ${P.g}55;border-radius:50%;width:55px;height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="color:${P.g};font-weight:900;font-size:16px;line-height:1">100%</span><span style="color:${P.gl};font-size:7px">Prepared</span></div><div><h3>Every Respondent Confirmed: Training Adequately Prepared Them</h3><p>Unanimous across all 5 cohorts and all geographic locations. Despite transport challenges and financial strain, not one of the 48 respondents felt unprepared for the work that followed — a rare and powerful indicator of programme quality for stakeholder and donor communications.</p></div></div></div>`);
+}
+
+/* SLIDES 5–9 – THEME SECTIONS */
+/* SLIDE 10 – RECOMMENDATIONS */
+function s10(){
+ const ic={High:"✅",Medium:"🟡",Low:"🟢"};
+ const ec={High:P.g,Medium:P.gold,Low:P.g};
+ const ef={High:P.r,Medium:P.gold,Low:P.g};
+ return chrome(10,"Priority Recommendations",`<div class="p" style="--ac:${P.r}"><div class="sec-hdr"><h2>Priority Recommendations for Stakeholder Action</h2><p>7 actionable priorities ranked by impact and implementation ease · Owner and timeline assigned</p></div><div style="overflow-y:auto;flex:1;margin-bottom:8px"><table class="recs-t"><thead><tr>${["#","Focus Area","Recommended Action","Impact","Effort","Owner","Timeline"].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${RECS.map((r,i)=>`<tr style="background:${i%2===0?P.bg:"#fff"}"><td><span class="pn" style="color:${r.col}">${r.p}</span></td><td><span class="badge" style="background:${r.col}18;color:${r.col}">${r.area}</span></td><td style="color:#0D1E35;line-height:1.5">${r.action}</td><td><span class="badge" style="background:${ec[r.impact]}20;color:${ec[r.impact]}">${r.impact}</span></td><td><span class="badge" style="background:${ef[r.effort]}20;color:${ef[r.effort]}">${r.effort}</span></td><td style="color:${P.gr};white-space:nowrap">${r.owner}</td><td style="color:${P.gr};white-space:nowrap">${r.timeline}</td></tr>`).join('')}</tbody></table></div><div class="g3"><div style="background:${P.g}08;border:1px solid ${P.g}22;border-radius:7px;padding:8px 10px"><div style="color:${P.g};font-weight:700;font-size:8.5px;margin-bottom:3px">⚡ Quick Wins — Act Now</div><p style="color:${P.gr};font-size:7.5px;line-height:1.6">Recruitment info pack · Safeguarding extended session · Rejection communication template</p></div><div style="background:${P.gold}08;border:1px solid ${P.gold}22;border-radius:7px;padding:8px 10px"><div style="color:${P.gold};font-weight:700;font-size:8.5px;margin-bottom:3px">📅 Medium-Term — 3–6 Months</div><p style="color:${P.gr};font-size:7.5px;line-height:1.6">Interview timeline extension · Alumni platform · Mentorship programme · Curriculum audit</p></div><div style="background:${P.r}06;border:1px solid ${P.r}18;border-radius:7px;padding:8px 10px"><div style="color:${P.r};font-weight:700;font-size:8.5px;margin-bottom:3px">🏗️ Strategic — 6–12 Months</div><p style="color:${P.gr};font-size:7.5px;line-height:1.6">Residential YET pilot · Transport stipend scheme · Hybrid interview infrastructure</p></div></div></div>`);
+}
+
+/* SLIDE 11 – CLOSING */
+function s11(){
+ const steps=[[P.b,"Share report with leadership and key donors as primary evidence for next strategic planning cycle"],[P.gold,"Present recommendations to YET Programme Review Committee — prioritise items 2, 3, 7 immediately"],[P.r,"Commission transport stipend feasibility study and residential model cost-benefit analysis (Q1 2026)"],[P.g,"Draft and distribute the pre-training information pack before the next cohort recruitment cycle opens"],[P.b,"Initiate alumni engagement platform design and begin mentorship matching framework development"],[P.gold,"Schedule curriculum audit and safeguarding session redesign with the Training Design team this quarter"]];
+ return chrome(11,"Closing & Next Steps",`<div class="close-bg"><div class="cg2"><div><div style="display:inline-block;background:linear-gradient(135deg,${P.b},${P.r});border-radius:6px;padding:3px 10px;margin-bottom:10px"><span style="color:#fff;font-weight:800;font-size:9px;letter-spacing:.1em">YET · EDUCATE!</span></div><h2 style="color:#fff;font-size:20px;font-weight:900;margin-bottom:7px;line-height:1.2">Thank You</h2><p style="color:${P.gl};font-size:9.5px;line-height:1.8;margin-bottom:12px">This report represents the voices of 48 YET alumni across 5 cohorts. Their candour and commitment to improving YET for future participants reflects the spirit the programme aims to cultivate. We are grateful for their time and trust.</p><div style="background:${P.g}20;border:1px solid ${P.g}45;border-radius:8px;padding:10px 14px"><div style="color:#4E9E6A;font-weight:800;font-size:12px;margin-bottom:3px">100% of Alumni: Training Adequately Prepared Them</div><p style="color:${P.gl};font-size:9px;line-height:1.6">The foundation is strong. The opportunity is to make YET equitable, accessible, and even more transformational for every participant.</p></div></div><div><p style="color:${P.gl};font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:10px">Suggested Next Steps for Leadership</p>${steps.map(([c,t],i)=>`<div class="step"><div class="step-n" style="background:${c}">${i+1}</div><p>${t}</p></div>`).join('')}</div></div></div>`);
+}
+
+/* ── SLIDE REGISTRY ──────────────────────────────────────────────────── */
+const SLIDES=[
+ {num:1,title:"Cover",          ac:"#3E7FA0",html:s1},
+ {num:2,title:"Executive Summary", ac:"#A03434",html:s2},
+ {num:3,title:"Respondent Profile",ac:"#3E7FA0",html:s3},
+ {num:4,title:"Quantitative Scorecard",ac:"#C8880A",html:s4},
+ {num:5,title:"Recruitment Findings",  ac:"#3A7A52",html:()=>themeSlideFull("recruitment",5)},
+ {num:6,title:"Interview Experience",  ac:"#3E7FA0",html:()=>themeSlideFull("interview",6)},
+ {num:7,title:"Post-Interview Comm.",  ac:"#C8880A",html:()=>themeSlideFull("postInterview",7)},
+ {num:8,title:"Training Content & Delivery",ac:"#A03434",html:()=>themeSlideFull("training",8)},
+ {num:9,title:"Overall Experience",    ac:"#3E7FA0",html:()=>themeSlideFull("overall",9)},
+ {num:10,title:"Priority Recommendations",ac:"#A03434",html:s10},
+ {num:11,title:"Closing & Next Steps", ac:"#3E7FA0",html:s11},
+];
+
+/* ── RENDER SIDEBAR ──────────────────────────────────────────────────── */
+const sidebar=document.getElementById("sidebar");
+SLIDES.forEach((s,i)=>{
+ const btn=document.createElement("button");
+ btn.className="sld-btn";btn.style.setProperty("--ac",s.ac);
+ btn.innerHTML=`<div class="sld-num">Slide ${s.num}</div><div class="sld-title">${s.title}</div>`;
+ btn.onclick=()=>show(i);
+ sidebar.appendChild(btn);
+});
+
+/* ── RENDER DOTS ─────────────────────────────────────────────────────── */
+const dotsEl=document.getElementById("dots");
+SLIDES.forEach((_,i)=>{const d=document.createElement("button");d.className="dot";d.onclick=()=>show(i);dotsEl.appendChild(d);});
+
+/* ── STATE ───────────────────────────────────────────────────────────── */
+let cur=0;
+function show(i){
+ cur=i;const s=SLIDES[i];
+ // slide
+ document.getElementById("slide-display").innerHTML=s.html();
+ // sidebar
+ document.querySelectorAll(".sld-btn").forEach((b,j)=>{b.classList.toggle("active",j===i);b.style.setProperty("--ac",SLIDES[j].ac);});
+ // dots
+ document.querySelectorAll(".dot").forEach((d,j)=>{d.classList.toggle("active",j===i);d.style.setProperty("--ac",s.ac);if(j===i)d.style.background=s.ac;else d.style.background="";});
+ // nav
+ document.getElementById("prev-btn").disabled=i===0;
+ document.getElementById("next-btn").disabled=i===SLIDES.length-1;
+ document.getElementById("slide-counter").textContent=`${i+1} / ${SLIDES.length}`;
+ // dl btn
+ document.getElementById("dl-slide-btn").textContent=`⬇ Download Slide ${s.num}`;
+ document.getElementById("dl-slide-btn").style.color=s.ac;
+ document.getElementById("dl-slide-btn").style.borderColor=s.ac+"60";
+ document.getElementById("dl-slide-btn").style.background=s.ac+"14";
+ // strip
+ document.getElementById("strip-dot").style.background=s.ac;
+ document.getElementById("strip-name").textContent=s.title;
+}
+function go(d){if(cur+d>=0&&cur+d<SLIDES.length)show(cur+d);}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown")go(1);if(e.key==="ArrowLeft"||e.key==="ArrowUp")go(-1);});
+
+/* ── DOWNLOAD ────────────────────────────────────────────────────────── */
+const BASE_CSS=`*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;background:#F4F7FA;display:flex;align-items:center;justify-content:center;min-height:100vh}.slide{width:297mm;min-height:170mm;background:#fff;display:flex;flex-direction:column;border-radius:4px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.12)}.sl-hdr{background:#0D1E35;padding:9px 24px;display:flex;justify-content:space-between;align-items:center}.sl-logo{background:linear-gradient(135deg,#3E7FA0,#A03434);border-radius:4px;padding:2px 8px;color:#fff;font-weight:800;font-size:9.5px}.sl-meta,.sl-num{color:#94A3B8;font-size:8.5px}.sl-body{flex:1;display:flex;flex-direction:column;overflow:hidden}.sl-ftr{background:#F8FAFC;border-top:1px solid #E0E8F0;padding:5px 24px;display:flex;justify-content:space-between}.sl-ftr span{color:#94A3B8;font-size:7.5px}.p{padding:11px 22px 8px;flex:1;display:flex;flex-direction:column;overflow:hidden}.sec-hdr{border-left:3px solid var(--ac,#A03434);padding-left:10px;margin-bottom:9px}.sec-hdr h2{font-size:13.5px;font-weight:800;color:#0D1E35;margin-bottom:2px}.sec-hdr p{color:#64748B;font-size:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.card{background:#F8FAFC;border:1px solid #E0E8F0;border-radius:8px;padding:12px}.card h4{font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:#64748B;font-weight:600;margin-bottom:8px}.stat{background:#fff;border:1px solid #E0E8F0;border-radius:8px;padding:10px;text-align:center}.sv{font-weight:900;line-height:1;margin-bottom:3px}.sl{color:#64748B;font-size:7.5px;text-transform:uppercase;letter-spacing:.08em;line-height:1.3}.hbr{display:flex;justify-content:space-between;font-size:7.5px;margin-bottom:2px}.hbar{background:#E5EAF0;border-radius:99px;height:6px;overflow:hidden}.hbar-f{height:100%;border-radius:99px}.sc{background:#fff;border:1px solid #E0E8F0;border-radius:9px;padding:9px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}.scat{font-weight:700;font-size:8px;color:#0D1E35;line-height:1.3}.sresp{color:#64748B;font-size:7px}.th{border:1px solid rgba(0,0,0,.07);border-left:3px solid var(--tc);border-radius:7px;padding:8px 10px;margin-bottom:7px;background:#fff}.th-hdr{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}.th-icon{font-size:11px}.th-title{font-weight:700;font-size:8.5px;color:#0D1E35;flex:1;line-height:1.3}.badge{display:inline-block;font-size:7px;font-weight:700;border-radius:99px;padding:1px 7px;white-space:nowrap}.th-sum{color:#64748B;font-size:7.5px;line-height:1.6;margin-bottom:4px}.th-q{background:#F8FAFC;border:1px solid rgba(0,0,0,.06);border-left:2px solid var(--tc);border-radius:0 4px 4px 0;padding:4px 7px;font-style:italic;font-size:7px;color:#0D1E35;line-height:1.55;margin-bottom:4px}.th-imp{border-radius:4px;padding:4px 7px;display:flex;gap:5px;align-items:flex-start;font-size:7px;line-height:1.55;font-weight:600}.callout{background:#0D1E35;border-radius:8px;padding:11px 16px;display:flex;align-items:center;gap:12px}.callout h3{color:#fff;font-size:10.5px;font-weight:800;margin-bottom:2px}.callout p{color:#94A3B8;font-size:8px;line-height:1.65}.ex-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1}.ex-i{border-left:3px solid var(--ec);border-radius:6px;padding:8px 10px}.ex-i .et{display:flex;align-items:center;gap:5px;font-weight:700;font-size:8.5px;margin-bottom:3px}.ex-i p{color:#64748B;font-size:7.5px;line-height:1.6}.recs-t{width:100%;border-collapse:collapse;font-size:7.5px}.recs-t th{background:#0D1E35;color:#94A3B8;padding:6px 8px;text-align:left;font-size:7px;font-weight:600;white-space:nowrap}.recs-t td{padding:5px 8px;border-bottom:1px solid #E0E8F0;vertical-align:middle}.pn{font-weight:900;font-size:13px;line-height:1}.cover-bg{flex:1;background:linear-gradient(135deg,#0D1E35 0%,#162840 55%,#1E3554 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px 32px;position:relative;overflow:hidden}.cbadge{display:inline-block;background:linear-gradient(135deg,#3E7FA0,#A03434);border-radius:8px;padding:3px 14px;margin-bottom:10px;color:#fff;font-weight:800;font-size:9.5px;letter-spacing:.1em}.cover-bg h1{color:#fff;font-size:22px;font-weight:900;margin-bottom:5px;line-height:1.15}.cover-bg h2{color:#5CA0C4;font-size:13px;font-weight:500;margin-bottom:5px}.cover-bg .sub{color:#94A3B8;font-size:9px;margin-bottom:3px}.kpis{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:7px 12px;text-align:center;min-width:72px}.kv{font-size:17px;font-weight:900;line-height:1}.kl{color:#94A3B8;font-size:7.5px;margin-top:2px;line-height:1.3}.close-bg{flex:1;background:linear-gradient(135deg,#0D1E35,#162840);display:flex;flex-direction:column;justify-content:center;padding:14px 28px}.cg2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.step{display:flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:7px 9px;margin-bottom:6px}.step-n{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#fff;flex-shrink:0}.step p{color:#fff;font-size:8px;line-height:1.5}@media print{body{background:#fff;min-height:auto}.slide{box-shadow:none;width:100%;min-height:auto}}`;
+
+function makeFile(html){return`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>YET Alumni Report</title><style>${BASE_CSS}</style></head><body>${html}</body></html>`;}
+function dlHTML(html,name){const b=new Blob([html],{type:"text/html"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href);}
+function dlCurrent(){const s=SLIDES[cur];dlHTML(makeFile(s.html()),`YET_Slide_${String(s.num).padStart(2,"0")}_${s.title.replace(/\s+/g,"_")}.html`);}
+function dlAll(){
+ const all=SLIDES.map(s=>s.html()).join('\n<div style="height:30px"></div>\n');
+ const css=BASE_CSS+`.slide{margin-bottom:30px}@media print{.slide{page-break-after:always;margin:0}}`;
+ dlHTML(`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>YET Alumni Full Report</title><style>${css}</style></head><body style="padding:20px;display:block">${all}</body></html>`,"YET_Alumni_Full_Report_February_2026.html");
+}
+
+/* ── INIT ────────────────────────────────────────────────────────────── */
+show(0);
+</script>
+</body>
+</html>
